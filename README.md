@@ -1,151 +1,143 @@
-QSOLKCB: Quantum-Secure Optical/Laser-Incorporated Meme Company (QSOL-IMC Labs)
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+# ETQ Visual Lab
 
-Welcome to QSOLKCB, the stealth GitHub nerve center for QSOL-IMC — where quantum error correction meets meme-fueled anarchy to roast scammers into a superposition of fail.
-Born from EmergentMonk
-’s wizardry, we’re engineering the future of secure, hilarious anti-scam tech: Qiskit-powered randomness, laser-precise burns, and multimodal chaos that turns spam calls into viral gold.
-#fcukscammers
+A dependency-free, offline visual instrument for exploring ETQ in its 101-label and 303-state configurations. It reconstructs the declared E8-derived fixtures in the browser, then places clearly identified visual and audio receivers around them.
 
-🚀 Mission: Meme the Void
+<p align="center">
+  <a href="https://qsolkcb.github.io/VIZ/" title="Launch the interactive ETQ spirograph">
+    <img src="assets/etq-303-spirograph.svg" alt="ETQ-303 Chinese-remainder spirograph: 303 events coloured by external fibre around the 101-site selector" width="920">
+  </a>
+</p>
 
-QSOLKCB isn’t just code — it’s a quantum meme revolution. We fuse:
+<p align="center">
+  <strong><a href="https://qsolkcb.github.io/VIZ/">Launch the interactive spirograph and 3D atlas →</a></strong>
+</p>
 
-Quantum Security – Fault-tolerant QEC (NISQ-to-FTQC magic from qiskit-qec-wrappers
-) for unhackable spam hashes.
+GitHub READMEs cannot execute JavaScript, so the image above is a deterministic preview. Select it to play with the full explorer on GitHub Pages, or run the same files locally with no internet connection.
 
-Optical/Laser Kernel – Photon-entropy RNG for unpredictable prick roasts (our nod to laser-comms toolkits).
+## Start offline
 
-Meme Company Vibes – Doge-tier taunts, Rickroll loops, and 7-11/Wojak zingers to waste scammer time.
+Clone or download the repository and open `index.html` in a modern browser. There is no install step, CDN, framework, analytics service, or upload path.
 
-Multimodal Magic – Audio-reactive trolling inspired by proof-qec-dna-rubiks-audio-reactive-viz
-, turning scammer chatter into waveform-synced roast radio.
+For microphone input, serve the same directory on local loopback so the browser has a secure-context-compatible origin:
 
-Flagship Drop: lambroast.py
+```bash
+python3 -m http.server 8000
+```
 
-The Quantum Meme Roaster.
-A savage S23 bot that auto-trolls verified spam with quantum-random burns:
+Then open `http://localhost:8000`. Generated audio and local-file analysis can be used directly from `index.html`; browser microphone policy varies for `file://` pages.
 
-“Your scam’s a sad Pepe in a 7-11 void.”
+## Two exact configurations
 
-TCPA-compliant, locked to Android’s BlockedNumberContract, and ready to entangle fraudsters.
+| Configuration | Basis | Structure shown | Exact closure |
+|---|---:|---|---:|
+| ETQ-101 | 101 selected E8-root labels | Two triality-fixed singlets plus 33 complete embedded-D4 triality three-cycles | 101-step selector display cycle |
+| ETQ-303 | `H101 ⊗ C³` = 303 states | Each of the 101 labels paired with an independent external three-state fibre | 303-step CRT event orbit |
 
-wow
- such scam
-   very fail
-     much roast
-/_/\
-( o.o ) 
- > ^ < 
+The ETQ-303 event address is
 
+```text
+n ↦ (n mod 101, n mod 3)
+```
 
-Doge says: Your IRS pitch decohered harder than a qubit in a microwave.
+Because 101 and 3 are coprime, all 303 state pairs are visited before closure. Steps 101 and 202 return to the same base-site index while landing on a different external fibre; step 303 restores both.
 
-📁 Repos & Tools
+## What can be explored
 
-LambRoaster
- – Home of lambroast.py, quantum prankster extraordinaire.
+- Switch between ETQ-101 and ETQ-303 without reloading.
+- Play, scrub, or single-step the exact selector/CRT traversal.
+- Rotate and zoom a Matplotlib-style 8D → 3D projection receiver.
+- Choose golden, triality-aligned, or Cartan-coordinate orthonormal frames.
+- Show the exact 1,687-edge selected graph or 5,364-edge Cartesian-product lift.
+- Imprint the centred graph-degree potential on the spirograph radius.
+- Inspect the current root, selector metadata, tensor address, phase, and graph degree.
+- Export the current 3D canvas as PNG and the receiver/model state as JSON.
 
-qiskit-qec-wrappers
- – Core QEC stack for robust meme generation.
+## Local audio reactivity
 
-proof-qec-dna-rubiks-audio-reactive-viz
- – Audio visualization backbone.
+The visual response can be driven by one of three browser-local sources:
 
-Coming Soon – QSOL-IMC API for meme-secure VoIP (Twilio + laser entropy).
+1. a generated ETQ pulse using the symbolic MIDI labels, degree-controlled filtering, and fibre-dependent receiver transposition;
+2. microphone analysis;
+3. analysis of a local audio file selected by the user.
 
-🛠 Quick Start (S23/Termux Vibes)
-1. Clone & Install
-git clone https://github.com/QSOLKCB/LambRoaster.git
-cd LambRoaster
-pip install -r requirements.txt  # qiskit, numpy, etc.
+Audio samples and microphone data remain inside the page. FFT bands and RMS level modulate point scale, motion, spirograph reach, and trace intensity. The generated receiver follows the browser-sonification lineage of [E8_MUSIC](https://github.com/QSOLKCB/E8_MUSIC), while remaining a separate compact instrument rather than copying its full WAV workbench.
 
-2. Run the Roast
-python lambroast.py
-# Mock inbound: +1-555-LAMBSCAM
-# Enter scammer BS: "Your warranty expired!"
-# Output: Quantum burn + Doge ASCII. 🔥
+Tuning, timbre, transposition, panning, and spectral response are authored receiver choices—not intrinsic E8 or ETQ properties.
 
-3. Test Spam Lock
+## Matplotlib 3D reference
 
-Only verified numbers get the lamb treatment — manual callbacks, one-shot rule.
+The interactive main-page atlas is rendered on a dependency-free Canvas. A deterministic Python/Matplotlib renderer produces the conventional static 3D reference below from the same selector and adjacency rules.
 
-Dependencies (requirements.txt):
+![Matplotlib 3D projection of the 101 selected labels and 1,687 exact graph edges](assets/etq-matplotlib-3d.svg)
 
-qiskit==0.46.0
-qiskit-aer==0.15.0
-numpy==1.26.4
-# Whisper/Twilio optional for STT/VoIP
+Regenerate both README assets with:
 
-🧰 Python Virtual Environment Setup (Arch Linux)
+```bash
+python3 scripts/render_previews.py
+```
 
-Arch protects its system Python, so use an isolated environment for installs.
+Matplotlib and NumPy are only needed to regenerate these documentation assets; the application itself does not use them.
 
-1. Install Virtualenv
-sudo pacman -S python-virtualenv
+## Reproduced fixtures
 
+| Fixture | Value |
+|---|---:|
+| Standard E8 roots | 240 = 112 integer + 128 half-integer |
+| Doubled-coordinate squared norm | 8 |
+| Embedded triality decomposition | `12 + 76(3)` |
+| Preserved selector | `2 + 33(3) = 101` |
+| Selected-graph edges | 1,687 |
+| Selected-graph degree sum / range | 3,374 / 22–55 |
+| Selected root families | 41 integer + 60 half-integer |
+| Lifted `G101 □ C3` edges | 5,364 |
+| Lifted degree range | 24–57 |
+| ETQ-303 operator order | 303 |
 
-Expected prompt:
+These counts are computed rather than hard-coded into the drawing layer. The test suite independently checks the construction, graph, traversal, phases, projections, audio mapping, and offline packaging.
 
-Packages (3) python-distlib ... python-platformdirs ... python-virtualenv ...
-:: Proceed with installation? [Y/n] Y
+## Claim boundary
 
+| Layer | Status |
+|---|---|
+| E8 root coordinates, families, and norms | Exact finite construction |
+| Embedded D4 triality and ambient orbit counts | Exact finite construction |
+| Preserved 101-label selector and selected graph | Deterministic consequence of the declared coordinate frame and selector |
+| 303 tensor addresses, CRT traversal, phase recipe, and graph-product counts | Exact within the named ETQ-303 contract |
+| 3D frames, interpolation, colours, camera, and motion | Authored visual receivers |
+| Tuning, synthesis, microphone/file response, and FFT mapping | Authored audio receivers |
 
-Once installed, ConditionNeedsUpdate will arm automatically.
+The spirograph is the event-support traversal, not the edge set of the lifted graph. ETQ-303 contains 303 tensor states over 101 distinct E8-root labels; it does not claim 303 E8 roots or a canonical acoustic realization.
 
-2. Create a Virtual Environment
+## Project structure
 
-Inside your project directory:
+```text
+index.html                    Offline application shell
+style.css                     Responsive industrial visual system
+js/etq-core.js                Exact E8, ETQ-101, and ETQ-303 constructions
+js/visuals.js                 3D atlas, spirograph, and spectrum receivers
+js/audio-reactive.js          Generated, microphone, and file audio analysis
+js/app.js                     Interaction, playback, inspection, and export
+scripts/render_previews.py    Deterministic Matplotlib documentation assets
+tests/                        Mathematical, receiver, and offline checks
+```
 
-python -m venv venv
+## Verification
 
-3. Activate It
-source venv/bin/activate
+Node.js is used only for development checks:
 
+```bash
+npm test
+```
 
-You’ll see your prompt change to:
+GitHub Actions runs the same suite for pull requests and `main`; a separate workflow deploys the static site to GitHub Pages after changes reach `main`.
 
-(venv) [trent@archlinux QEC]$
+## Sources
 
-4. Install Dependencies
-pip install -r requirements.txt
+- [ETQ-303 v3.0.1 formal model and data record](https://zenodo.org/records/21494678)
+- [ETQ-101 / SONIFICATION model lineage](https://doi.org/10.5281/zenodo.21404223)
+- [E8_MUSIC browser sonification workbench](https://github.com/QSOLKCB/E8_MUSIC)
 
-5. Deactivate When Done
-deactivate
+## Licence
 
-
-Summary
-
-sudo pacman -S python-virtualenv
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-
-This workflow ensures full project isolation and avoids PEP 668: externally-managed-environment errors.
-
-⚖️ Legal & Ethics (Prick with Purpose)
-
-TCPA-Compliant: Manual callbacks only, verified unsolicited spam via Android APIs + QSOLKCB hashes.
-
-Entertainment Only: Roast responsibly. All burns are humor, not harassment.
-
-Privacy: On-device inference only — no server data slurping.
-
-🤝 Contribute
-
-Fork and add your meme burns (e.g. “Pajit script? Yeeted to Wojak town!”).
-
-Report bugs: “Quantum void detected — Doge viz unstable.”
-
-Collab: DM @EmergentMonk or apply for invite to QSOLKCB.
-
-📈 Roadmap
-
-Q4 2025 – Full S23 app (Kivy build) + Snake Easter Egg 🐍
-
-2026 – Meme NFT marketplace for roast recordings
-
-Beyond – Laser-kernel VoIP for global scammer entanglement
-
-QSOLKCB: Much wow, such secure, very prank. 😎🔮🐶
-Powered by EmergentMonk & the #fcukscammers collective.
-Last updated: October 24 2025
+Mozilla Public License Version 2.0. Copyright 2026 Trent Slade / QSOL-IMC.
